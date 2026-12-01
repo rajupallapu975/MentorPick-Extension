@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MentorPick Auto Assistant</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --warning: #d97706;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: var(--gray-900);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .backend-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .backend-online {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .backend-offline {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .status-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .state-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .state-pill.ready { background: #e0e7ff; color: #3730a3; }
+    .state-pill.running { background: #dbeafe; color: #1e40af; }
+    .state-pill.reading { background: #fef3c7; color: #92400e; }
+    .state-pill.coding { background: #ede9fe; color: #5b21b6; }
+    .state-pill.completed { background: #dcfce7; color: #166534; }
+    .state-pill.error { background: #fee2e2; color: #991b1b; }
+    .state-pill.stopped { background: #f1f5f9; color: #475569; }
+
+    .info-label {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--gray-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .status-desc {
+      font-size: 12px;
+      color: #475569;
+      background: #ffffff;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--gray-200);
+      word-break: break-word;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease-in-out;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border-color: var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--gray-100);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .alert-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    .alert-warning {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-title">
+      <span>⚡ MentorPick Auto</span>
+    </div>
+    <div id="backendStatus" class="backend-badge backend-offline">Backend Offline</div>
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <span class="info-label">LIVE STATUS</span>
+      <span id="statePill" class="state-pill ready">READY</span>
+    </div>
+    <div class="info-label">CHAPTER / LESSON</div>
+    <div id="lessonInfo" class="info-value">None detected</div>
+    <div id="statusDesc" class="status-desc">Ready to automate full course (reading, coding, test, submit & next chapter).</div>
+  </div>
+
+  <div class="actions-grid">
+    <button id="btnStart" class="btn-primary">▶ Start Automation</button>
+    <button id="btnStop" class="btn-danger">⏹ Stop</button>
+    <button id="btnGenerateCoding" class="btn-secondary full-width">
+      ✨ Solve Current Question (Single)
+    </button>
+  </div>
+
+  <div id="alertBox" class="alert-box"></div>
+
+  <div class="footer-note">
+    Full Auto: Read › Code › Test › Submit › Next Chapter
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

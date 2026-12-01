@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "MentorPick Auto Reader",
+  "version": "1.2.0",
+  "description": "Automate reading lessons and assist with coding problems using Gemini AI.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://mentorpick.com/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "action": {
+    "default_title": "MentorPick Auto Reader",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mentorpick.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
